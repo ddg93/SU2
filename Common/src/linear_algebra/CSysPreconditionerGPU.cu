@@ -67,6 +67,12 @@ void CSysMatrix<ScalarType>::BuildJacobiPreconditionerGPU() {
     d_invM = GPUMemoryAllocation::gpu_alloc<ScalarType, true>(nPointDomain * nVar * nEqn * sizeof(ScalarType));
   }
 
+  std::cout << matrix_uploaded << std::endl;
+  HtDTransfer();
+  std::cout << matrix_uploaded << std::endl;
+
+
+
   for (auto iPoint = 0ul; iPoint < nPointDomain; ++iPoint) {
     InverseDiagonalBlock(iPoint, &(invM[iPoint * nVar * nVar]));
   }

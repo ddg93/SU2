@@ -100,8 +100,10 @@ class CSysMatrixVectorProduct final : public CMatrixVectorProduct<ScalarType> {
     if (config->GetCUDA()) {
 #ifdef HAVE_CUDA
       if (!matrix_uploaded) {
+        std::cout << matrix_uploaded << std::endl;
         matrix.HtDTransfer();
         matrix_uploaded = true;
+        std::cout << matrix_uploaded << std::endl;
       }
       matrix.GPUMatrixVectorProduct(u, v, geometry, config);
 #else
